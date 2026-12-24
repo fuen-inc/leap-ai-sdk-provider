@@ -1,0 +1,63 @@
+{
+  "name": "@leap-ai/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Leap provider for the Vercel AI SDK: generateImage and experimental_generateVideo on every image and video model Leap runs, paid from one balance.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel-ai",
+    "image-generation",
+    "video-generation",
+    "leap"
+  ],
+  "homepage": "https://www.tryleap.ai/docs/integrations/ai-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuen-inc/leap-ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fuen-inc/leap-ai-sdk-provider/issues"
+  },
+  "author": "Leap Labs Inc. <hello@tryleap.ai>",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "bun test",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "^4.0.21",
+    "@ai-sdk/provider-utils": "^5.0.53"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.13",
+    "ai": "^7.0.126",
+    "tsup": "^8.5.0",
+    "typescript": "5.9.3",
+    "zod": "^4.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

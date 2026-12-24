@@ -1,0 +1,36 @@
+# Publishes @leap-ai/ai-sdk-provider to npm, with a provenance statement,
+# when a version tag (0.1.0) is pushed. One-time setup: on npmjs.com, open
+# the package's settings, Trusted Publishers, and add this repository with
+# the workflow publish.yml; or store a short-lived granular token as NPM_TOKEN.
+#
+# This repository is generated from Leap's main repository; changes made
+# here are overwritten by the next export.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - run: bun test
+      - run: npm run build
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
