@@ -33,7 +33,7 @@
   "bugs": {
     "url": "https://github.com/fuen-inc/leap-ai-sdk-provider/issues"
   },
-  "author": "Leap Labs Inc. <hello@tryleap.ai>",
+  "author": "Fuen, Inc. <hello@tryleap.ai>",
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean",
     "test": "bun test",
